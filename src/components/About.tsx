@@ -1,4 +1,7 @@
 import { motion } from 'framer-motion';
+import { photo } from '../data/photos';
+
+const front = photo('own-hotel-front');
 
 export default function About() {
   return (
@@ -17,8 +20,12 @@ export default function About() {
               style={{ borderColor: '#243448' }}
             >
               <img
-                src="/images/Hotel-Front.jpeg"
-                alt="Shyama Place Interior"
+                src={front.src}
+                srcSet={front.srcSet}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                alt={front.alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

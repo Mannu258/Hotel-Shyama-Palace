@@ -1,10 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
+import { TREK } from '../data/trek';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Section links only exist on the homepage, so other pages link back to it.
+  const home = useLocation().pathname === '/' ? '' : '/';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -19,8 +23,7 @@ export default function Navbar() {
     { name: 'Contact', href: '#contact' },
     { name: 'Gallery', href: '#gallery' },
     { name: 'Reviews', href: '#reviews' },
-
-  ];
+  ].map((link) => ({ ...link, href: home + link.href }));
 
   return (
     <header
@@ -34,7 +37,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <a href="#" className="font-serif text-2xl lg:text-3xl font-bold tracking-wide" style={{ color: '#f5ede0' }}>
+          <a href={home || '#'} className="font-serif text-2xl lg:text-3xl font-bold tracking-wide" style={{ color: '#f5ede0' }}>
             Hotel Shyama Palace
           </a>
 
@@ -52,6 +55,13 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
+            {/* Shown from xl up, where the bar has room for one more link */}
+            <a
+              href={TREK.path}
+              className="hidden xl:block text-sm uppercase tracking-widest font-medium transition-colors duration-200 text-[#d9c9b4] hover:text-[#c9a86c]"
+            >
+              Trek
+            </a>
           </nav>
 
           <div className="hidden md:flex items-center">
@@ -108,6 +118,13 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
+              <a
+                href={TREK.path}
+                className="block text-base uppercase tracking-wider font-medium py-2 transition-colors"
+                style={{ color: '#d9c9b4' }}
+              >
+                {TREK.name}
+              </a>
               <div className="pt-4 border-t" style={{ borderColor: '#243448' }}>
                 <a
                   href="tel:+919310178832"

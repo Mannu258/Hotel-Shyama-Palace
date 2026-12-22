@@ -1,9 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Photo } from '../data/photos';
 
 interface Location {
   id: string;
   name: string;
-  image: string;
+  banner: Photo;
   description: string;
 }
 
@@ -67,8 +68,10 @@ export default function LocationSwitcher({ locations, activeId, setActiveId, act
           {/* Mountain photo */}
           <div className="relative h-[55vh] md:h-[65vh] overflow-hidden">
             <motion.img
-              src={activeLocation.image}
-              alt={`${activeLocation.name} mountains`}
+              src={activeLocation.banner.src}
+              srcSet={activeLocation.banner.srcSet}
+              sizes="100vw"
+              alt={activeLocation.banner.alt}
               initial={{ scale: 1.06, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}

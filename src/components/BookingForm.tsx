@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarDays, AlertCircle, CheckCircle2, Users } from 'lucide-react';
 
-const inputClass = 'w-full px-4 py-3 rounded-md text-sm transition-colors outline-none focus:ring-2';
-const inputStyle = {
+export const inputClass = 'w-full px-4 py-3 rounded-md text-sm transition-colors outline-none focus:ring-2';
+export const inputStyle = {
   backgroundColor: '#0f1923',
   border: '1px solid #243448',
   color: '#f5ede0',
 };
-const inputFocusStyle = { boxShadow: '0 0 0 2px rgba(201,168,108,0.35)', borderColor: '#c9a86c' };
+export const inputFocusStyle = { boxShadow: '0 0 0 2px rgba(201,168,108,0.35)', borderColor: '#c9a86c' };
 
-function Field({
+export function Field({
   label, error, children,
 }: { label: string; error?: string; children: React.ReactNode }) {
   return (

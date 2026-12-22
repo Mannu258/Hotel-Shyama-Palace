@@ -9,7 +9,7 @@ const inputStyle = {
 };
 
 // Same Apps Script web app used by the booking form
-const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyCIHoaRUoI0901zRmjwGGcMW6mgR2ZNbJefqO9JwQnddP4kPzqcDHzrNruEL4aLd7dPw/exec';
+export const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyCIHoaRUoI0901zRmjwGGcMW6mgR2ZNbJefqO9JwQnddP4kPzqcDHzrNruEL4aLd7dPw/exec';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });

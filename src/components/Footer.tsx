@@ -1,7 +1,11 @@
 import { Phone, Mail, MapPin, Heart } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { TREK } from '../data/trek';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  // Section links only exist on the homepage, so other pages link back to it.
+  const home = useLocation().pathname === '/' ? '' : '/';
 
   return (
     <footer className="pt-20 pb-10" style={{ backgroundColor: '#0a1017' }}>
@@ -40,11 +44,12 @@ export default function Footer() {
 
             <ul className="space-y-4">
               {[
-                { href: '#rooms', label: 'Rooms & Pricing' },
-                { href: '#about', label: 'About Us' },
-                { href: '#amenities', label: 'Amenities' },
-                { href: '#gallery', label: 'Gallery' },
-                { href: '#contact', label: 'Contact' },
+                { href: home + '#rooms', label: 'Rooms & Pricing' },
+                { href: home + '#about', label: 'About Us' },
+                { href: home + '#amenities', label: 'Amenities' },
+                { href: home + '#gallery', label: 'Gallery' },
+                { href: home + '#contact', label: 'Contact' },
+                { href: TREK.path, label: TREK.name },
               ].map((link) => (
                 <li key={link.href}>
                   <a
@@ -146,7 +151,8 @@ export default function Footer() {
           style={{ borderColor: '#243448' }}
         >
           <p style={{ color: 'rgba(217,201,180,0.45)' }}>
-            © {currentYear} Hotel Shyama Palace. All rights reserved.
+            © {currentYear} Hotel Shyama Palace. All rights reserved.{' '}
+            <a href="/photo-credits" className="underline hover:text-[#c9a86c]">Photo credits</a>
           </p>
 
           <p

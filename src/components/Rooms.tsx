@@ -1,5 +1,7 @@
 import { motion, Variants } from 'framer-motion';
 import { Bed, Users, SquareSquare } from 'lucide-react';
+import RepresentativeBadge from './RepresentativeBadge';
+import { photo } from '../data/photos';
 
 const rooms = [
   {
@@ -9,7 +11,7 @@ const rooms = [
     tagline: 'Peaceful single occupancy with mountain view',
     capacity: 1,
     size: '150 sq ft',
-    image: '/images/Room-Single.png',
+    image: photo('room-single'),
   },
   {
     id: 'double',
@@ -18,7 +20,7 @@ const rooms = [
     tagline: 'Spacious room for two with shared balcony',
     capacity: 2,
     size: '200 sq ft',
-    image: '/images/Room-Double.jpeg',
+    image: photo('own-double-room'),
   },
   {
     id: 'triple',
@@ -27,7 +29,7 @@ const rooms = [
     tagline: 'Comfortable for families or groups of three',
     capacity: 3,
     size: '280 sq ft',
-    image: '/images/Room-Triple.png',
+    image: photo('room-triple'),
   },
   {
     id: 'quad',
@@ -36,7 +38,7 @@ const rooms = [
     tagline: 'Expansive suite for four guests',
     capacity: 4,
     size: '350 sq ft',
-    image: '/images/Room-Quad.png',
+    image: photo('room-quad'),
   },
 ];
 
@@ -84,10 +86,15 @@ export default function Rooms() {
             >
               <div className="relative h-64 overflow-hidden">
                 <img
-                  src={room.image}
-                  alt={room.name}
+                  src={room.image.src}
+                  srcSet={room.image.srcSet}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={`${room.name}: ${room.image.alt}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
+                {room.image.representative && <RepresentativeBadge />}
                 <div className="absolute top-4 right-4 px-4 py-2 rounded-full z-10 backdrop-blur-sm" style={{ backgroundColor: 'rgba(10,16,23,0.85)' }}>
                   <span className="font-bold text-lg" style={{ color: '#c9a86c' }}>{room.price}</span>
                   <span className="text-sm" style={{ color: '#d9c9b4' }}> / night</span>
@@ -132,6 +139,10 @@ export default function Rooms() {
             </motion.div>
           ))}
         </motion.div>
+
+        <p className="text-sm text-center mt-8" style={{ color: '#d9c9b4' }}>
+          Representative photos show a similar type of room at another hotel. Your room will look different.
+        </p>
       </div>
     </section>
   );

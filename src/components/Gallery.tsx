@@ -1,27 +1,38 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Images } from 'lucide-react';
+import { Images } from 'lucide-react';
+import PhotoLightbox from './PhotoLightbox';
+import RepresentativeBadge from './RepresentativeBadge';
+import { photo, type Photo } from '../data/photos';
 
 type Location = 'all' | 'yamunotri' | 'gangotri' | 'kedarnath';
 
 interface GalleryImage {
-  src: string;
-  alt: string;
+  photo: Photo;
   location: Exclude<Location, 'all'>;
 }
 
-// Replace these src URLs with your real hotel photos.
+// To use your own hotel photos, add them to src/data/photos.ts and list them here.
 // Keep the location tag on each so the filter tabs work correctly.
 const IMAGES: GalleryImage[] = [
-  { src: 'https://picsum.photos/seed/yam-room1/800/600', alt: 'Deluxe room, Yamunotri', location: 'yamunotri' },
-  { src: 'https://picsum.photos/seed/yam-lobby/800/600', alt: 'Lobby, Yamunotri', location: 'yamunotri' },
-  { src: 'https://picsum.photos/seed/yam-view/800/600', alt: 'Mountain view, Yamunotri', location: 'yamunotri' },
-  { src: 'https://picsum.photos/seed/gan-room1/800/600', alt: 'Double room, Gangotri', location: 'gangotri' },
-  { src: 'https://picsum.photos/seed/gan-dining/800/600', alt: 'Dining hall, Gangotri', location: 'gangotri' },
-  { src: 'https://picsum.photos/seed/gan-exterior/800/600', alt: 'Exterior, Gangotri', location: 'gangotri' },
-  { src: 'https://picsum.photos/seed/ked-room1/800/600', alt: 'Quad room, Kedarnath', location: 'kedarnath' },
-  { src: 'https://picsum.photos/seed/ked-temple/800/600', alt: 'Temple road view, Kedarnath', location: 'kedarnath' },
-  { src: 'https://picsum.photos/seed/ked-common/800/600', alt: 'Common area, Kedarnath', location: 'kedarnath' },
+  { photo: photo('own-hotel-front'), location: 'yamunotri' },
+  { photo: photo('own-double-room'), location: 'yamunotri' },
+  { photo: photo('bath-shower'), location: 'yamunotri' },
+  { photo: photo('yamunotri-temple'), location: 'yamunotri' },
+  { photo: photo('yamunotri-shrine'), location: 'yamunotri' },
+  { photo: photo('yamuna-river'), location: 'yamunotri' },
+  { photo: photo('room-twin'), location: 'gangotri' },
+  { photo: photo('room-simple'), location: 'gangotri' },
+  { photo: photo('bath-basin'), location: 'gangotri' },
+  { photo: photo('gangotri-town'), location: 'gangotri' },
+  { photo: photo('gangotri-shrine'), location: 'gangotri' },
+  { photo: photo('gangotri-temple'), location: 'gangotri' },
+  { photo: photo('room-window'), location: 'kedarnath' },
+  { photo: photo('room-twin-large'), location: 'kedarnath' },
+  { photo: photo('bath-tiled'), location: 'kedarnath' },
+  { photo: photo('kedarnath-dawn'), location: 'kedarnath' },
+  { photo: photo('kedarnath-courtyard'), location: 'kedarnath' },
+  { photo: photo('kedarnath-shrine'), location: 'kedarnath' },
 ];
 
 const TABS: { key: Location; label: string }[] = [
@@ -33,7 +44,7 @@ const TABS: { key: Location; label: string }[] = [
 
 export default function Gallery() {
   const [active, setActive] = useState<Location>('all');
-  const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const visible = active === 'all' ? IMAGES : IMAGES.filter(img => img.location === active);
 
@@ -49,7 +60,7 @@ export default function Gallery() {
         >
           <Images className="w-12 h-12 mx-auto mb-6" style={{ color: '#c9a86c' }} />
           <h2 className="text-4xl md:text-5xl font-serif mb-4" style={{ color: '#f5ede0' }}>Our Gallery</h2>
-          <p className="text-lg" style={{ color: '#d9c9b4' }}>A glimpse of every Shyama Place location</p>
+          <p className="text-lg" style={{ color: '#d9c9b4' }}>Our hotel, styles of room, and the places you will visit</p>
         </motion.div>
 
         {/* Filter tabs */}
@@ -71,76 +82,43 @@ export default function Gallery() {
         </div>
 
         {/* Image grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           <AnimatePresence mode="popLayout">
-            {visible.map(img => (
+            {visible.map((img, i) => (
               <motion.button
-                key={img.src}
+                key={img.photo.key}
                 layout
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35 }}
-                onClick={() => setLightbox(img)}
+                onClick={() => setLightbox(i)}
+                aria-label={`View larger: ${img.photo.alt}`}
                 className="relative overflow-hidden rounded-xl group border"
                 style={{ borderColor: '#243448', aspectRatio: '4 / 3' }}
               >
                 <img
-                  src={img.src}
-                  alt={img.alt}
+                  src={img.photo.small}
+                  srcSet={img.photo.srcSet}
+                  sizes="(min-width: 1024px) 400px, 50vw"
+                  alt={img.photo.alt}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
                 <div
-                  className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: 'linear-gradient(to top, rgba(10,16,23,0.85), transparent 60%)' }}
+                  className="absolute inset-0 flex items-start p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: 'linear-gradient(to bottom, rgba(10,16,23,0.85), transparent 60%)' }}
                 >
-                  <span className="text-sm font-medium" style={{ color: '#f5ede0' }}>{img.alt}</span>
+                  <span className="text-sm font-medium" style={{ color: '#f5ede0' }}>{img.photo.alt}</span>
                 </div>
+                {img.photo.representative && <RepresentativeBadge />}
               </motion.button>
             ))}
           </AnimatePresence>
         </div>
       </div>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ backgroundColor: 'rgba(10,16,23,0.92)' }}
-            onClick={() => setLightbox(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="relative max-w-4xl w-full"
-              onClick={e => e.stopPropagation()}
-            >
-              <img
-                src={lightbox.src}
-                alt={lightbox.alt}
-                className="w-full h-auto rounded-xl border"
-                style={{ borderColor: '#243448' }}
-              />
-              <p className="text-center mt-4 text-sm" style={{ color: '#d9c9b4' }}>{lightbox.alt}</p>
-              <button
-                onClick={() => setLightbox(null)}
-                className="absolute -top-4 -right-4 p-2 rounded-full"
-                style={{ backgroundColor: '#c9a86c' }}
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" style={{ color: '#0a1017' }} />
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PhotoLightbox photos={visible.map(img => img.photo)} index={lightbox} onChange={setLightbox} label="Hotel gallery" />
     </section>
   );
 }
